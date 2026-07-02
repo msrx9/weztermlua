@@ -1,0 +1,45 @@
+local wezterm = require("wezterm")
+local config = wezterm.config_builder()
+
+config.launch_menu = {
+  {
+    label = "cmd",
+    args = { "cmd.exe" },
+  },
+  {
+    label = "PowerShell",
+    args = { "powershell.exe", "-NoLogo" },
+  },
+  {
+    label = "PowerShell 7",
+    args = { "pwsh.exe", "-NoLogo" },
+  },
+  {
+    label = "Git Bash",
+    args = {
+      "C:\\Program Files\\Git\\bin\\bash.exe",
+      "--login",
+      "-i",
+    },
+  },
+  {
+    label = "cmd admin",
+    args = {
+      "powershell.exe",
+      "-NoProfile",
+      "-Command",
+      "Start-Process wezterm-gui.exe -Verb RunAs -ArgumentList 'start','--','cmd.exe'",
+    },
+  },
+  {
+    label = "PowerShell admin",
+    args = {
+      "powershell.exe",
+      "-NoProfile",
+      "-Command",
+      "Start-Process wezterm-gui.exe -Verb RunAs -ArgumentList 'start','--','powershell.exe','-NoLogo'",
+    },
+  },
+}
+
+return config
