@@ -42,4 +42,11 @@ config.launch_menu = {
   },
 }
 
+config.mouse_bindings = {
+  {
+    event = { Down = { streak = 1, button = "Right" } },
+    mods = "NONE",
+    action = wezterm.action.PasteFrom("Clipboard"),
+  },
+}
 return config
