@@ -1,6 +1,9 @@
 local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
+-- 起動時に画面が透明なままとなる問題への対処
+config.front_end = "WebGpu"
+
 config.launch_menu = {
   {
     label = "cmd",
